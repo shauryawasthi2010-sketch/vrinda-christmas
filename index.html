@@ -1,0 +1,645 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Christmas Universe for Vrinda ✦</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --night:#071329; --deep:#0d2040; --blue:#8dbbff;
+  --ice:#dceaff; --gold:#f5d99a; --pink:#f3c5dc;
+  --muted:#a8bad7; --panel:rgba(21,43,78,.76);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:radial-gradient(ellipse at 50% 0%,#1c3965 0%,#0a1932 45%,#050d1d 100%);
+ color:var(--ice);font-family:'DM Sans',sans-serif;overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background:radial-gradient(circle at 15% 30%,#31578a22,transparent 30%),
+ radial-gradient(circle at 85% 70%,#6d83c222,transparent 30%);
+}
+a{color:inherit}
+button{font:inherit}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:10;overflow:hidden}
+.flake{position:absolute;top:-20px;color:#fff;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes glow{50%{text-shadow:0 0 30px #9bcaffaa,0 0 60px #9bcaff55}}
+@keyframes twinkle{50%{opacity:.25;transform:scale(.7)}}
+@keyframes pulse{50%{box-shadow:0 0 35px #8dbbff55}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes appear{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:-1}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:twinkle 3s infinite}
+.wrap{width:min(1000px,91%);margin:auto}
+nav{
+ position:sticky;top:0;z-index:20;background:#071329dd;backdrop-filter:blur(14px);
+ border-bottom:1px solid #ffffff18;padding:12px 3%;display:flex;justify-content:center;
+ gap:18px;flex-wrap:wrap;font-size:12px;letter-spacing:1px;
+}
+nav a{text-decoration:none;color:#c8d9f4;opacity:.8}
+nav a:hover{opacity:1;color:var(--gold)}
+section{padding:78px 0;scroll-margin-top:65px}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif}
+h2{font-size:clamp(36px,6vw,55px);font-weight:500;text-align:center;margin:0 0 12px}
+h3{font-size:27px;margin:0 0 12px}
+.kicker{text-transform:uppercase;letter-spacing:4px;color:var(--gold);font-size:11px;text-align:center}
+.sub{text-align:center;color:var(--muted);max-width:650px;margin:0 auto 35px;line-height:1.8}
+.hero{min-height:92vh;display:grid;place-items:center;text-align:center;padding:60px 15px;position:relative}
+.moon{font-size:65px;display:block;animation:float 5s ease-in-out infinite}
+.hero h1{font-size:clamp(60px,12vw,112px);line-height:.9;margin:22px 0;color:#f4f7ff;animation:glow 4s infinite}
+.hero p{color:#c4d7f4;letter-spacing:2px;font-size:13px}
+.hero .small{font-size:12px;letter-spacing:1px;color:#9eb5d8;margin-top:45px}
+.btn{
+ border:1px solid #a9caff88;background:#1c3b67;color:white;padding:13px 22px;
+ border-radius:30px;cursor:pointer;transition:.25s;margin:6px;
+}
+.btn:hover{background:#31598c;transform:translateY(-3px);box-shadow:0 8px 25px #0004}
+.btn.gold{background:#725d3b;border-color:#e7cc8c}
+.center{text-align:center}
+.panel{
+ background:var(--panel);border:1px solid #c4d9ff24;border-radius:22px;
+ padding:26px;box-shadow:0 15px 45px #0002;backdrop-filter:blur(8px);
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
+.card{
+ background:linear-gradient(145deg,#1a3458dd,#0c1d38dd);
+ border:1px solid #b7d3ff25;border-radius:18px;padding:22px;
+ transition:.25s;min-height:130px;
+}
+.card:hover{transform:translateY(-5px);border-color:#9bc7ff88}
+.card .emoji{font-size:30px;display:block;margin-bottom:12px}
+.card p,.panel p{line-height:1.85;color:#c2d1e8}
+.tiny{font-size:12px;color:var(--muted)}
+.divider{width:90px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:25px auto}
+.letter{font-family:'Cormorant Garamond',serif;font-size:21px;line-height:1.8;color:#e4edfc}
+.letter p{margin:0 0 19px}
+.tree{font-size:80px;text-align:center;line-height:1.2}
+.ornaments{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:22px auto}
+.ornament{border:0;border-radius:50%;width:47px;height:47px;font-size:22px;cursor:pointer;background:#294b76;box-shadow:0 0 15px #9bcaff33;transition:.2s}
+.ornament:hover{transform:scale(1.2) rotate(12deg)}
+.output{min-height:55px;text-align:center;color:var(--gold);padding:15px;line-height:1.7}
+.gift{cursor:pointer;text-align:center;min-height:150px;display:grid;place-items:center}
+.gift .boxemoji{font-size:48px;display:block;transition:.3s}
+.gift:hover .boxemoji{transform:scale(1.2) rotate(-8deg)}
+.note{cursor:pointer;min-height:115px}
+.note:hover{background:#25456f}
+.progress{height:7px;border-radius:20px;background:#ffffff1b;overflow:hidden;margin:12px 0}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#7caeff,#f5d99a);transition:.3s}
+.quiz-option{display:block;width:100%;text-align:left;margin:9px 0;padding:13px;border-radius:12px;border:1px solid #a9caff44;background:#102748;color:#e7efff;cursor:pointer}
+.quiz-option:hover{background:#24466f}
+.timeline{border-left:1px solid #9bc7ff66;margin:25px 0 0 15px;padding-left:25px}
+.event{position:relative;margin:0 0 28px}
+.event:before{content:"✦";position:absolute;left:-33px;color:var(--gold)}
+.secret{display:none;margin-top:20px}
+.secret.show{display:block;animation:appear .5s}
+.spiral{font-size:32px;display:inline-block;color:#91c8ff;animation:spin 12s linear infinite}
+.bigspiral{font-size:80px;display:block;text-align:center;color:#9bcaff;animation:spin 18s linear infinite}
+.envelope{font-size:70px;cursor:pointer;display:inline-block;animation:float 3s infinite}
+.modal{
+ display:none;position:fixed;inset:0;background:#020817dd;z-index:50;
+ place-items:center;padding:20px;
+}
+.modal.show{display:grid}
+.modalbox{max-width:520px;width:100%;background:#142b4b;border:1px solid #b8d4ff55;border-radius:22px;padding:30px;text-align:center}
+.modalbox p{line-height:1.8;color:#d4e2f8}
+footer{text-align:center;padding:60px 15px;color:#9eb4d7;font-size:12px;letter-spacing:1px}
+input{background:#0a1b34;border:1px solid #9bcaff66;padding:12px;border-radius:10px;color:white;width:min(280px,90%)}
+#counter{color:var(--gold)}
+@media(max-width:600px){
+ nav{gap:10px;font-size:10px}
+ section{padding:58px 0}
+ .panel{padding:20px}
+ .letter{font-size:19px}
+}
+</style>
+</head>
+<body>
+<div id="snow"></div><div class="stars" id="stars"></div>
+
+<div class="hero" id="top">
+ <div>
+  <span class="moon">🌙</span>
+  <div class="kicker">A very important Christmas transmission</div>
+  <h1>For Vrinda.</h1>
+  <p>A LITTLE UNIVERSE MADE OF SNOW, STARS & VERY QUESTIONABLE FRIENDSHIP.</p>
+  <button class="btn gold" onclick="enterWorld()">ENTER YOUR CHRISTMAS UNIVERSE ✦</button>
+  <div class="small">P.S. This website has absolutely no chill.</div>
+ </div>
+</div>
+
+<nav id="nav">
+ <a href="#welcome">WELCOME</a><a href="#tree">TREE</a><a href="#letter">LETTER</a>
+ <a href="#gifts">GIFTS</a><a href="#nini">NINI</a><a href="#archives">ARCHIVES</a>
+ <a href="#quiz">QUIZ</a><a href="#finale">FINALE</a>
+</nav>
+
+<main id="world" style="display:none">
+<section id="welcome">
+ <div class="wrap">
+  <div class="kicker">Chapter 01 · The beginning</div>
+  <h2>Welcome, Nini.</h2>
+  <p class="sub">You have entered a highly classified Christmas facility. Entry is permitted to one particular human and any monsters responsible for sleeping excessively.</p>
+  <div class="grid">
+   <div class="card"><span class="emoji">❄️</span><h3>Weather report</h3><p>100% chance of snow. 87% chance of random yapping. 100% chance of Batman being summoned for absolutely anything.</p></div>
+   <div class="card"><span class="emoji">🕯️</span><h3>Today's mission</h3><p>Explore the place. Open things. Read things. Be a diva. Please do not attempt to bench-press the website.</p></div>
+   <div class="card"><span class="emoji">🔒</span><h3>Security notice</h3><p>Some areas contain embarrassing levels of appreciation. Proceed at your own risk.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="tree">
+ <div class="wrap">
+  <div class="kicker">Chapter 02 · The enchanted forest</div>
+  <h2>The Christmas tree</h2>
+  <p class="sub">Every ornament has a little message. Click them. Yes, all of them. I know you want to.</p>
+  <div class="tree">🎄</div>
+  <div class="ornaments" id="ornaments"></div>
+  <div class="output" id="ornamentOutput">Choose an ornament, Nini Monster. ✨</div>
+ </div>
+</section>
+
+<section id="letter">
+ <div class="wrap">
+  <div class="kicker">Chapter 03 · A letter, unfortunately</div>
+  <h2>A little something for you</h2>
+  <div class="panel letter">
+   <p>Dear Vrinda,</p>
+   <p>Merry Christmas, you absolute creature. I genuinely don't know where to begin, which is a problem because I have apparently decided that this website needs to be approximately the size of an entire country.</p>
+   <p>First of all, I hope you know that you are a very important person. Not in the boring, formal, greeting-card way. In the very real way where a random conversation with you can turn an ordinary day into something I actually remember. Somehow, in a surprisingly short amount of time, you became one of those people whose presence just makes things better.</p>
+   <p>It's still quite funny to me how quickly we became close. Usually I take approximately seventeen business years to get comfortable with people, and then there was you. Apparently the usual process was cancelled. No explanation was provided. The management has been unavailable for comment.</p>
+   <p>I hope you never feel like you have to be impressive every second of every day. I know how much effort you put into things, how much you care, and how seriously you take what matters to you. But you are not valuable because of a result, a number, a perfect day, or how much you manage to get done. You are already someone worth appreciating. Even on the days when you feel like you haven't done enough.</p>
+   <p>And please never stop having opinions. Seriously. You could probably deliver a full conference presentation about the smallest thing imaginable, and somehow I'd still be listening. Your yapping privileges are permanent. The committee has voted. There is no appeal process.</p>
+   <p>Thank you for the random conversations, the completely unnecessary investigations, the time-syncing incidents, the dramatic updates, and for being the person who can somehow make a normal chat turn into a whole event. Thank you for being there, for listening, and for letting me be there too.</p>
+   <p>Also, I would like to formally request that you stop trying to make me use skincare. I have lived a peaceful life without a complicated collection of creams and bottles. I do not understand the system. I do not trust the system. And yet you continue your campaign. This is a serious international conflict.</p>
+   <p>Then there's the push-up situation. One. Full. Push-up. And suddenly I have to live with the knowledge that you possess this level of power. I am not saying I am frightened. I am saying that the emergency services have been informed.</p>
+   <p>And when you need Batman, well, Batman will probably show up. He may be confused, underprepared, and running on questionable amounts of sleep, but he will show up. That's the deal.</p>
+   <p>I hope this Christmas brings you the kind of happiness that doesn't need a reason. I hope you get time to rest, laugh, be silly, and enjoy the little things. I hope you feel appreciated, because you genuinely deserve to.</p>
+   <p>Keep being you, Nini Monster. Keep being a diva. Keep having your opinions. Keep yapping. Keep making the world a little more interesting simply by existing in it.</p>
+   <p>And if you ever forget how appreciated you are, this unnecessarily large website exists as evidence. I have literally made an entire digital snow globe about it. There is no escaping the evidence.</p>
+   <p>Merry Christmas, Vrinda. 💙</p>
+   <p>From your very tired, slightly terrified, occasionally summoned Batman.</p>
+  </div>
+ </div>
+</section>
+
+<section id="gifts">
+ <div class="wrap">
+  <div class="kicker">Chapter 04 · The present room</div>
+  <h2>Twenty little presents</h2>
+  <p class="sub">No wrapping paper was harmed in the making of these gifts. Click each one to unwrap its contents.</p>
+  <div class="grid" id="giftGrid"></div>
+  <p class="center tiny">Presents opened: <span id="giftCount">0</span> / 20</p>
+ </div>
+</section>
+
+<section id="nini">
+ <div class="wrap">
+  <div class="kicker">Chapter 05 · Classified department</div>
+  <h2>Nini Monster Headquarters</h2>
+  <p class="sub">An official investigation into one of the world's most mysterious creatures.</p>
+  <div class="panel center">
+   <div style="font-size:75px">😴</div>
+   <h3>Subject: Nini Monster</h3>
+   <p>Known aliases: Sleep Enthusiast, Professional Napper, The Blanket Entity.</p>
+   <p>Special ability: disappearing into sleep and returning as if absolutely nothing happened.</p>
+   <p>Threat level: adorable, but impossible to contact during sleeping hours.</p>
+   <button class="btn" onclick="niniReport()">OPEN CLASSIFIED REPORT</button>
+   <div class="output" id="niniOutput"></div>
+  </div>
+  <div class="grid" style="margin-top:20px">
+   <div class="card"><span class="emoji">🛏️</span><h3>Habitat</h3><p>Somewhere near a pillow. Possibly under a blanket. Location changes without warning.</p></div>
+   <div class="card"><span class="emoji">⏰</span><h3>Daily schedule</h3><p>Sleep. Wake up. Do things. Become sleepy. Repeat. Scientific research is ongoing.</p></div>
+   <div class="card"><span class="emoji">🧸</span><h3>Weakness</h3><p>Unknown. Researchers suspect that a comfortable bed may be involved.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="skincare">
+ <div class="wrap">
+  <div class="kicker">Chapter 06 · International relations</div>
+  <h2>The skincare wars</h2>
+  <p class="sub">A conflict that has divided two perfectly reasonable people. One wants skincare. One wants to be left alone.</p>
+  <div class="panel center">
+   <div style="font-size:55px">🧴 ⚔️ 🛡️</div>
+   <h3>Vrinda's persuasion campaign</h3>
+   <p>Vrinda: "Just try it."</p>
+   <p>Batman: "I don't know about this."</p>
+   <p>Vrinda: "It'll be fine."</p>
+   <p>Batman: "I have concerns."</p>
+   <button class="btn" onclick="skincareChoice('convince')">VRINDA MAKES ANOTHER ARGUMENT</button>
+   <button class="btn" onclick="skincareChoice('resist')">BATMAN RESISTS</button>
+   <div class="output" id="skinOutput">Choose your side in this historic conflict.</div>
+   <div class="progress"><span id="skinProgress"></span></div>
+   <p class="tiny" id="skinStatus">Negotiations: 0 rounds completed.</p>
+  </div>
+ </div>
+</section>
+
+<section id="biceps">
+ <div class="wrap">
+  <div class="kicker">Chapter 07 · Emergency services</div>
+  <h2>Operation: Biceps</h2>
+  <p class="sub">An investigation into the incident that changed everything: Vrinda successfully completing one full push-up.</p>
+  <div class="panel center">
+   <div style="font-size:75px">💪</div>
+   <h3>THE ONE PUSH-UP INCIDENT</h3>
+   <p>At approximately an unspecified time, a certain individual performed one complete push-up. Witnesses were stunned. Batman was unavailable for comment.</p>
+   <button class="btn gold" onclick="biceps()">VIEW OFFICIAL INCIDENT REPORT</button>
+   <div class="output" id="bicepsOutput"></div>
+  </div>
+ </div>
+</section>
+
+<section id="archives">
+ <div class="wrap">
+  <div class="kicker">Chapter 08 · The archives</div>
+  <h2>The Batman files</h2>
+  <p class="sub">A record of every time the Bat-Signal has been activated for a situation that may or may not have required a superhero.</p>
+  <div class="grid">
+   <div class="card"><span class="emoji">🦇</span><h3>Emergency response</h3><p>When Vrinda is unwell, Batman is summoned. Medical qualifications: none. Commitment to listening: very high.</p></div>
+   <div class="card"><span class="emoji">📡</span><h3>The Bat-Signal</h3><p>One message. One notification. One confused Batman trying to figure out what has happened this time.</p></div>
+   <div class="card"><span class="emoji">🧰</span><h3>Equipment</h3><p>Listening ears, questionable jokes, a willingness to help, and an unlimited supply of "tell me what's wrong."</p></div>
+  </div>
+  <div class="center" style="margin-top:25px">
+   <button class="btn" onclick="batSignal()">ACTIVATE THE BAT-SIGNAL</button>
+   <div class="output" id="batOutput"></div>
+  </div>
+ </div>
+</section>
+
+<section id="cinderella">
+ <div class="wrap">
+  <div class="kicker">Chapter 09 · The royal department</div>
+  <h2>The Cinderella Chronicles</h2>
+  <p class="sub">A fairytale-inspired corner for someone who has earned an entire chapter in this ridiculous universe.</p>
+  <div class="panel center">
+   <div style="font-size:75px">👑</div>
+   <h3>Royal decree number 001</h3>
+   <p>By order of the very unofficial Christmas kingdom, Vrinda is hereby permitted to be a diva, have dramatic opinions, and make royal announcements at any hour.</p>
+   <p>All citizens must respect her right to yap. All pumpkins must remain in their designated carriages. All clocks must be synchronised.</p>
+   <button class="btn gold" onclick="royalDecree()">REVEAL ANOTHER ROYAL DECREE</button>
+   <div class="output" id="royalOutput"></div>
+  </div>
+ </div>
+</section>
+
+<section id="sync">
+ <div class="wrap">
+  <div class="kicker">Chapter 10 · Unexplained phenomena</div>
+  <h2>The time-syncing files</h2>
+  <p class="sub">Two people. Similar thoughts. Suspiciously similar timing. Absolutely no scientific explanation.</p>
+  <div class="panel center">
+   <div style="font-size:55px">🕰️</div>
+   <h3>Case #001: The Closet Theory</h3>
+   <p>Whenever the timing becomes suspiciously perfect, one possible explanation emerges: Batman is secretly in the closet.</p>
+   <button class="btn" onclick="syncFile()">INVESTIGATE THE PHENOMENON</button>
+   <div class="output" id="syncOutput"></div>
+  </div>
+ </div>
+</section>
+
+<section id="spirals">
+ <div class="wrap">
+  <div class="kicker">Chapter 11 · The blue collection</div>
+  <h2>A little blue universe</h2>
+  <p class="sub">A whole corner dedicated to a very specific spiral appreciation society.</p>
+  <div class="panel center">
+   <span class="bigspiral">🌀</span>
+   <h3>The Spiral Appreciation Society</h3>
+   <p>Official colour: blue. Official symbol: spiral. Official membership: one very enthusiastic member.</p>
+   <button class="btn" onclick="spiralMessage()">SPIN THE MESSAGE</button>
+   <div class="output" id="spiralOutput"></div>
+  </div>
+ </div>
+</section>
+
+<section id="timeline">
+ <div class="wrap">
+  <div class="kicker">Chapter 12 · A tiny timeline</div>
+  <h2>Little things worth keeping</h2>
+  <p class="sub">Not a history textbook. Just a collection of the small things that make a friendship feel like its own little world.</p>
+  <div class="panel timeline">
+   <div class="event"><h3>The unexpected beginning</h3><p>Somehow, getting comfortable happened much faster than expected. Nobody knows how. Nobody is investigating.</p></div>
+   <div class="event"><h3>The yapping era</h3><p>Conversations became longer, opinions became stronger, and the listening department became permanently occupied.</p></div>
+   <div class="event"><h3>The Batman appointment</h3><p>A superhero identity was assigned. The responsibilities were not clearly explained.</p></div>
+   <div class="event"><h3>The time-syncing mystery</h3><p>Coincidences became suspicious. The closet theory was born.</p></div>
+   <div class="event"><h3>The Christmas universe</h3><p>Someone decided that a normal Christmas message was insufficient. This website happened.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="notes">
+ <div class="wrap">
+  <div class="kicker">Chapter 13 · Tiny reminders</div>
+  <h2>Thirty little reminders</h2>
+  <p class="sub">Open any card whenever you need a small reminder that you're appreciated.</p>
+  <div class="grid" id="noteGrid"></div>
+ </div>
+</section>
+
+<section id="quiz">
+ <div class="wrap">
+  <div class="kicker">Chapter 14 · The examination nobody requested</div>
+  <h2>How well do you know this universe?</h2>
+  <p class="sub">A highly unofficial quiz. No grades. No pressure. The examiner is Batman and he is not qualified.</p>
+  <div class="panel">
+   <div id="quizArea">
+    <h3 id="question">Question loading...</h3>
+    <div id="answers"></div>
+    <p class="tiny" id="quizCount">Question 1 of 5</p>
+   </div>
+   <div id="quizResult" class="center" style="display:none"></div>
+  </div>
+ </div>
+</section>
+
+<section id="envelope">
+ <div class="wrap center">
+  <div class="kicker">Chapter 15 · A sealed message</div>
+  <h2>You've got mail.</h2>
+  <p class="sub">This envelope has been sitting here patiently. Unlike certain people, it does not fall asleep halfway through its duties.</p>
+  <div class="envelope" onclick="openEnvelope()">💌</div>
+  <p class="tiny">Tap the envelope to open it.</p>
+  <div class="panel secret" id="envelopeMessage">
+   <h3>One more thing.</h3>
+   <p>You don't have to earn your place in people's lives by being perfect, helpful, funny, productive, or endlessly strong. You can simply be yourself. That is already enough.</p>
+   <p>And yes, this is your reminder to take a break sometimes. Signed, the department of people who care about you.</p>
+  </div>
+ </div>
+</section>
+
+<section id="secret">
+ <div class="wrap center">
+  <div class="kicker">Chapter 16 · Classified beyond reason</div>
+  <h2>A secret room</h2>
+  <p class="sub">There is one last room. It is locked behind a very sophisticated security system.</p>
+  <div class="panel">
+   <div style="font-size:45px">🔐</div>
+   <p>Enter the secret word to unlock it.</p>
+   <input id="secretInput" placeholder="A certain superhero's name...">
+   <br><button class="btn gold" onclick="unlockSecret()">UNLOCK</button>
+   <div id="secretRoom" class="secret">
+    <h3>WELCOME, BATMAN.</h3>
+    <p>Security clearance granted. Your mission is simple: keep being a good friend, keep laughing at ridiculous things, and remember that even superheroes deserve a day off.</p>
+    <p>Also, please stop being afraid of one push-up. Probably.</p>
+    <div style="font-size:50px">🦇✨</div>
+   </div>
+   <div class="output" id="secretFeedback"></div>
+  </div>
+ </div>
+</section>
+
+<section id="littlethings">
+ <div class="wrap">
+  <div class="kicker">Chapter 17 · The little things department</div>
+  <h2>Things that are very you</h2>
+  <p class="sub">A collection of observations gathered by an extremely unserious research team.</p>
+  <div class="grid">
+   <div class="card"><span class="emoji">💬</span><h3>The opinions</h3><p>Strong opinions. Detailed explanations. Follow-up explanations. Additional context. The director's cut.</p></div>
+   <div class="card"><span class="emoji">💤</span><h3>The sleeping</h3><p>Nini Monster does not simply sleep. Nini Monster enters another dimension.</p></div>
+   <div class="card"><span class="emoji">👑</span><h3>The diva energy</h3><p>Royal behaviour. Main-character permissions. A lifetime subscription to being dramatic.</p></div>
+   <div class="card"><span class="emoji">🌀</span><h3>The spirals</h3><p>Blue spirals. No further explanation required. The society understands.</p></div>
+   <div class="card"><span class="emoji">🦇</span><h3>The Batman situation</h3><p>Somehow one person became responsible for emergency superhero services. HR is reviewing the contract.</p></div>
+   <div class="card"><span class="emoji">💪</span><h3>The push-up</h3><p>One full push-up. An event so historic that it has its own department.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="finale">
+ <div class="wrap center">
+  <div class="kicker">The final chapter · Until next time</div>
+  <span class="moon">🌌</span>
+  <h2>Merry Christmas, Vrinda.</h2>
+  <p class="sub">The snow will eventually stop. The stars will eventually disappear into the morning. But this little universe will always be here whenever you want to revisit it.</p>
+  <div class="panel">
+   <h3>One final message</h3>
+   <p>Thank you for being part of my days, for making ordinary conversations memorable, and for being someone I can genuinely appreciate. I hope the next chapter brings you a lot of reasons to smile, plenty of good memories, and just the right amount of chaos.</p>
+   <p>Stay wonderful. Stay a diva. And please, for the love of Christmas, do not make Batman try skincare without a proper briefing.</p>
+   <div class="divider"></div>
+   <div style="font-size:40px">🎄 🦇 🌀 💙</div>
+   <p class="tiny">Made with an unreasonable amount of effort, for one very particular human.</p>
+   <button class="btn gold" onclick="backToTop()">REVISIT THE UNIVERSE ✦</button>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ MADE WITH SNOW, STARS, AND QUESTIONABLE BATMAN MANAGEMENT.<br><br>
+ <span id="footerLine">A little Christmas universe for Vrinda. 💙</span>
+</footer>
+
+<div class="modal" id="modal" onclick="if(event.target.id==='modal')closeModal()">
+ <div class="modalbox">
+  <div style="font-size:45px" id="modalEmoji">🎁</div>
+  <h3 id="modalTitle">A little present</h3>
+  <p id="modalText"></p>
+  <button class="btn" onclick="closeModal()">CLOSE ✦</button>
+ </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+function enterWorld(){
+ $('world').style.display='block';
+ $('nav').style.display='flex';
+ $('welcome').scrollIntoView({behavior:'smooth'});
+}
+$('nav').style.display='none';
+
+for(let i=0;i<65;i++){
+ let f=document.createElement('span');f.className='flake';f.textContent=['❄','·','✧'][i%3];
+ f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*13)+'px';
+ f.style.animationDuration=(8+Math.random()*15)+'s';f.style.animationDelay=(-Math.random()*20)+'s';
+ $('snow').appendChild(f);
+}
+for(let i=0;i<55;i++){
+ let s=document.createElement('i');s.className='star';
+ s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';
+ s.style.animationDelay=Math.random()*4+'s';$('stars').appendChild(s);
+}
+
+const ornaments=[
+ ['❄️','You deserve soft days and peaceful moments.'],
+ ['⭐','You make ordinary days feel a little less ordinary.'],
+ ['🦇','Batman is on call. Please submit all emergencies in writing.'],
+ ['🌀','A blue spiral for the official spiral enthusiast.'],
+ ['👑','Royal permission to be a diva has been renewed.'],
+ ['💙','You are appreciated. More than you probably realise.'],
+ ['🎁','Surprise! Your gift is a reminder to be kind to yourself.'],
+ ['🌙','May your nights be restful and your dreams lovely.'],
+ ['✨',"Never underestimate the good you bring into people's lives."],
+ ['🎄','Merry Christmas, Nini Monster!']
+];
+ornaments.forEach(([e,m])=>{
+ let b=document.createElement('button');b.className='ornament';b.textContent=e;
+ b.onclick=()=>$('ornamentOutput').textContent=m;$('ornaments').appendChild(b);
+});
+
+const gifts=[
+ ['🎧','The listening pass','Unlimited permission to yap. The listener is permanently subscribed.'],
+ ['🦇','Bat-Signal subscription','One Batman summon, valid for an unlimited number of dramatic situations.'],
+ ['👑','Diva certificate','Official proof that your diva privileges are permanent.'],
+ ['💤','Sleep champion trophy','Awarded for outstanding achievements in the field of sleeping.'],
+ ['🌀','Blue spiral','A tiny spiral. A very important spiral. A legendary spiral.'],
+ ['🍫','Chocolate voucher','Redeemable for one imaginary chocolate and a very real smile.'],
+ ['🌙','A peaceful night','May you get the rest you deserve. No alarms. No unnecessary stress.'],
+ ['📜','Royal decree','You are hereby allowed to have opinions about absolutely everything.'],
+ ['🧸','Comfort token','For the days when everything feels like a lot.'],
+ ['🦸','Batman badge','For being the person who somehow gets a superhero on standby.'],
+ ['🎀','A little kindness','A reminder that you deserve kindness even when you have done nothing special.'],
+ ['📚','The effort award','For caring, trying, learning, and showing up.'],
+ ['💪','Push-up medal','For the historic one-push-up achievement. The world remembers.'],
+ ['🛡️','Stress shield','A reminder that you do not have to carry everything perfectly.'],
+ ['✨','A good-day coupon','May an unexpectedly lovely day find you soon.'],
+ ['🕰️','Time-sync certificate','For suspiciously accurate timing and possible closet-related activity.'],
+ ['🎄','Christmas magic','A little extra magic for the season.'],
+ ['💌','A tiny letter','You matter to the people lucky enough to know you.'],
+ ['☁️','Cloud nine','For moments of calm, happiness, and doing absolutely nothing.'],
+ ['🏆','The Vrinda award','For being entirely, unapologetically yourself.']
+];
+let opened=0;
+gifts.forEach(([e,t,m],i)=>{
+ let d=document.createElement('div');d.className='card gift';
+ d.innerHTML='<div><span class="boxemoji">'+e+'</span><b>Present '+(i+1)+'</b><p class="tiny">Tap to unwrap</p></div>';
+ d.onclick=()=>{showModal(e,t,m);if(!d.dataset.open){d.dataset.open='1';opened++;$('giftCount').textContent=opened;}};
+ $('giftGrid').appendChild(d);
+});
+
+const notes=[
+'You make conversations feel easy.',
+'Your opinions are genuinely entertaining.',
+'You deserve to be proud of your effort.',
+'You are allowed to rest without feeling guilty.',
+'Your yapping is a feature, not a bug.',
+'You make random days memorable.',
+'You are more than any result or number.',
+'Your kindness matters.',
+'You deserve people who listen to you.',
+'You are allowed to have difficult days.',
+'Your presence is appreciated.',
+'Keep being curious about the world.',
+'You are allowed to change your mind.',
+'You do not need to be perfect.',
+'Your sense of humour is a public service.',
+'You make this friendship a fun place to be.',
+'You deserve peaceful mornings.',
+'You deserve good news.',
+'You deserve to celebrate little wins.',
+'Your hard work does not go unnoticed.',
+'You can be strong and still need a break.',
+'Never lose that wonderfully opinionated energy.',
+'You are not a machine. Take a breath.',
+'You make people feel heard.',
+'You deserve happiness without having to earn it.',
+'The world is more interesting with your yapping in it.',
+'You are allowed to take things one day at a time.',
+'You have a permanent seat in the appreciation department.',
+'Stay the lovely, chaotic human you are.',
+'And finally: Merry Christmas, Nini Monster.'
+];
+notes.forEach((n,i)=>{
+ let d=document.createElement('div');d.className='card note';
+ d.innerHTML='<span class="tiny">REMINDER '+String(i+1).padStart(2,'0')+'</span><p>✦ Tap to reveal ✦</p>';
+ d.onclick=()=>{d.innerHTML='<span class="tiny">REMINDER '+String(i+1).padStart(2,'0')+'</span><p>'+n+'</p>';d.style.cursor='default';};
+ $('noteGrid').appendChild(d);
+});
+
+function showModal(e,t,m){$('modalEmoji').textContent=e;$('modalTitle').textContent=t;$('modalText').textContent=m;$('modal').classList.add('show')}
+function closeModal(){$('modal').classList.remove('show')}
+
+function niniReport(){
+ $('niniOutput').textContent='REPORT: Subject has entered sleep mode. Attempts to contact subject may result in delayed response. Recommendation: allow the creature to recharge. End of report.';
+}
+let skin=0;
+function skincareChoice(c){
+ skin++;
+ const a=c==='convince'
+ ?'Vrinda presents another argument. Batman has requested a 48-hour review period.'
+ :'Batman has built a pillow fort and declared it an independent nation. Negotiations remain ongoing.';
+ $('skinOutput').textContent=a;
+ $('skinProgress').style.width=Math.min(skin*12,100)+'%';
+ $('skinStatus').textContent='Negotiations: '+skin+' rounds completed. Peace talks remain inconclusive.';
+}
+function biceps(){
+ $('bicepsOutput').textContent='INCIDENT REPORT: One complete push-up confirmed. Batman has been advised to remain calm. The biceps department is operating at maximum alert. No further details can be disclosed.';
+}
+let bat=0;
+function batSignal(){
+ bat++;
+ $('batOutput').textContent=['📡 Signal transmitted. Batman is checking the situation.','🦇 Batman has received the message. He is asking what happened.','🚨 Emergency level: dramatic. Batman is on his way.','🦇 Batman has arrived. Please explain the entire story from the beginning.'][bat%4];
+}
+const decrees=[
+'Decree 002: All yapping sessions are protected by royal law.',
+'Decree 003: Nini Monster may sleep without submitting a formal explanation.',
+'Decree 004: All blue spirals must be treated with the utmost respect.',
+'Decree 005: Batman must respond to emergency summons, even if confused.',
+'Decree 006: One push-up is officially a royal sporting achievement.'
+];
+let decree=0;
+function royalDecree(){$('royalOutput').textContent=decrees[decree%decrees.length];decree++}
+const syncs=[
+'CASE UPDATE: Both parties appear to have thought the same thing at suspiciously similar times.',
+'NEW THEORY: Batman is in the closet. The evidence is circumstantial but compelling.',
+'INVESTIGATION RESULT: No scientific explanation found. Friendship remains suspicious.',
+'FINAL NOTE: The universe may simply enjoy coordinating your notifications.'
+];
+let si=0;
+function syncFile(){$('syncOutput').textContent=syncs[si++%syncs.length]}
+const spiralTexts=[
+'One spiral for every random conversation.',
+'One spiral for every time-syncing incident.',
+'One spiral for every time you made a day better.',
+'And one extra spiral because blue is the correct choice.'
+];
+let sp=0;
+function spiralMessage(){$('spiralOutput').textContent=spiralTexts[sp++%spiralTexts.length]}
+
+const questions=[
+ {q:'What is Vrinda’s official monster title?',a:['Nini Monster','Snow Goblin','The Pillow Queen'],c:0},
+ {q:'Who gets summoned for emergencies?',a:['Superman','Batman','A random pigeon'],c:1},
+ {q:'What is the skincare situation?',a:['Batman is enthusiastic','Batman has concerns','Everyone agrees immediately'],c:1},
+ {q:'What historic sporting event is being investigated?',a:['A marathon','One full push-up','A chess tournament'],c:1},
+ {q:'What colour spiral has its own appreciation society?',a:['Orange','Green','Blue'],c:2}
+];
+let qi=0,score=0;
+function renderQuiz(){
+ if(qi>=questions.length){
+  $('quizArea').style.display='none';$('quizResult').style.display='block';
+  $('quizResult').innerHTML='<h3>Quiz complete!</h3><p>You scored '+score+' out of '+questions.length+'.</p><p>Regardless of your score, you remain the official owner of this Christmas universe.</p><button class="btn" onclick="restartQuiz()">RETAKE THE EXAM</button>';
+  return;
+ }
+ let q=questions[qi];$('question').textContent=q.q;$('quizCount').textContent='Question '+(qi+1)+' of '+questions.length;
+ $('answers').innerHTML='';
+ q.a.forEach((a,i)=>{
+  let b=document.createElement('button');b.className='quiz-option';b.textContent=a;
+  b.onclick=()=>{if(i===q.c)score++;qi++;renderQuiz()};$('answers').appendChild(b);
+ });
+}
+function restartQuiz(){qi=0;score=0;$('quizArea').style.display='block';$('quizResult').style.display='none';renderQuiz()}
+renderQuiz();
+
+function openEnvelope(){$('envelopeMessage').classList.toggle('show')}
+function unlockSecret(){
+ let v=$('secretInput').value.trim().toLowerCase();
+ if(v==='batman'||v==='nini monster'||v==='vrinda'){
+  $('secretRoom').classList.add('show');$('secretFeedback').textContent='ACCESS GRANTED. Welcome, authorised human.';
+ }else{$('secretFeedback').textContent='ACCESS DENIED. Hint: the superhero who keeps getting summoned.'}
+}
+function backToTop(){window.scrollTo({top:0,behavior:'smooth'})}
+
+let typed='';
+document.addEventListener('keydown',e=>{
+ if(e.key.length===1){typed=(typed+e.key.toLowerCase()).slice(-12)}
+ if(typed.endsWith('batman'))showModal('🦇','SECRET BAT-SIGNAL','You found the hidden Batman Easter egg. Your superhero licence is still pending approval.');
+});
+</script>
+</body>
+</html>
